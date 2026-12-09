@@ -23,8 +23,12 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
+          # Without the recommended packages: they pull in an image stack
+          # (libgd3, libheif) that the linter does not use, and the job fails
+          # whenever Ubuntu's mirror is half-way through publishing one of them.
+          sudo apt-get install -y --no-install-recommends \
             build-essential \
+            ca-certificates \
             cmake \
             clang-format \
             clang-tidy \
