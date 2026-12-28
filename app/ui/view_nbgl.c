@@ -397,8 +397,11 @@ void view_blindsign_error_show() {
 // so dismissing this screen would sign a transaction the user never saw. Ending
 // the request with an error is also what the Nano builds do, where the same
 // screen is wired to h_error_accept.
+//
+// The cancel label must be "" and not NULL: with NULL the SDK returns without
+// drawing, so the error never appears and the request is never answered.
 void view_error_show_impl() {
-    nbgl_useCaseChoice(&C_IMPORTANT_CIRCLE_ICON, viewdata.key, viewdata.value, "Ok", NULL, confirm_error);
+    nbgl_useCaseChoice(&C_IMPORTANT_CIRCLE_ICON, viewdata.key, viewdata.value, "Ok", "", confirm_error);
 }
 
 void view_settings_show_impl() {
