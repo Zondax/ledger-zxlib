@@ -43,7 +43,9 @@
 #define APDU_CODE_UNKNOWN 0x6F00
 #define APDU_CODE_SIGN_VERIFY_ERROR 0x6F01
 
-__Z_INLINE void set_code(uint8_t *buffer, uint8_t offset, uint16_t value) {
+// offset is the length of the reply data. It can be above 255 when the app enlarges
+// the reply buffer (CUSTOM_IO_APDU_BUFFER_SIZE).
+__Z_INLINE void set_code(uint8_t *buffer, uint16_t offset, uint16_t value) {
     *(buffer + offset) = (uint8_t)(value >> 8);
     *(buffer + offset + 1) = (uint8_t)(value & 0xFF);
 }
