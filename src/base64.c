@@ -15,6 +15,7 @@
  ********************************************************************************/
 #include "base64.h"
 
+#include <stddef.h>
 #include <zxmacros.h>
 
 #define BASE64_PADDING_CHAR '='
@@ -26,12 +27,18 @@ const char base64_charset[] = {
 };
 
 uint16_t base64_encode(char *out, uint16_t outlen, const uint8_t *in, uint16_t inlen) {
+    if (out == NULL) {
+        return 0;
+    }
     MEMZERO(out, outlen);
 
-    // Check uppeer bound or bailout
-    uint16_t minspace = inlen / 6;
-    if (inlen % 6 != 0) minspace++;
-    minspace++;  // zero termination
+    if (in == NULL && inlen > 0) {
+        return 0;
+    }
+
+    // Every 3 input bytes (rounded up) become 4 characters, plus zero termination.
+    // Computed in 32 bits: the size for a long input does not fit in uint16_t.
+    const uint32_t minspace = (((uint32_t)inlen + 2u) / 3u) * 4u + 1u;
     if (outlen < minspace) {
         return 0;
     }
